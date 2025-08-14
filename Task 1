@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu with Images</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+    }
+
+
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 15px 0;
+        transition: background-color 0.3s ease;
+        z-index: 1000;
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+    }
+
+    nav ul li {
+        margin: 0 20px;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 8px 12px;
+        transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+        background-color: white;
+        color: black;
+        border-radius: 5px;
+    }
+
+    nav.scrolled {
+        background-color: #333;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    
+    .gallery {
+        margin-top: 80px; /* space for fixed navbar */
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .gallery img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="gallery">
+    <img src="https://picsum.photos/id/1015/600/400" alt="Nature 1">
+    <img src="https://picsum.photos/id/1025/600/400" alt="Nature 2">
+    <img src="https://picsum.photos/id/1035/600/400" alt="Nature 3">
+    <img src="https://picsum.photos/id/1045/600/400" alt="Nature 4">
+    <img src="https://picsum.photos/id/1055/600/400" alt="Nature 5">
+    <img src="https://picsum.photos/id/1065/600/400" alt="Nature 6">
+</div>
+
+<script>
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+</script>
+
+</body>
+</html>
